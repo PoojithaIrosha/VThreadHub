@@ -12,7 +12,7 @@ public class GithubController {
     private final GithubService githubService;
 
     @GetMapping("/{username}")
-    private ResponseEntity<GithubProfile> getGithubProfile(
+    public ResponseEntity<GithubProfile> getGithubProfile(
             @PathVariable String username
     ) {
         return ResponseEntity.ok(githubService.getUserProfile(username));
