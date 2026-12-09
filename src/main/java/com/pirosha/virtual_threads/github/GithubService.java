@@ -52,7 +52,6 @@ public class GithubService {
     }
 
     public GithubProfile getUserProfile(String username) {
-        long t0 = System.currentTimeMillis();
         try {
             GithubProfile profile = githubRestClient
                     .get()
@@ -61,7 +60,7 @@ public class GithubService {
                     .body(GithubProfile.class);
             profiles.put(username, profile);
             return profile;
-        } catch (HttpClientErrorException.NotFound ex) {
+        } catch (HttpClientErrorException.NotFound _) {
             log.warn("GitHub user not found: {}", username);
             return null;
         }
@@ -83,7 +82,7 @@ public class GithubService {
                     log.error("Failed to load GitHub profile", e.getCause());
                 }
             }
-        } catch (InterruptedException ex) {
+        } catch (InterruptedException _) {
             Thread.currentThread().interrupt();
             log.warn("Loading GitHub profiles was interrupted");
         }
